@@ -1,0 +1,7 @@
+gradio>=5.0.0
+pandas
+openpyxl
+xlrd
+unidecode
+requests
+plotly
