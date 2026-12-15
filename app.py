@@ -8,6 +8,7 @@
 import os
 
 import pandas as pd
+df = pd.DataFrame(columns=["State", "District", "Sub-district", "Village", "LGD village code", "Census 2011 code", "Data Commons ID", "NEW DATA COMMONS ID", "Wikidata ID", "NEW WIKIDATA ID", "Wikidata name", "Comment"])
 
 
 import re
