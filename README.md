@@ -1,4 +1,5 @@
 # 🌐 Multilingual Knowledge Graph Reconciliation Command Center
+**🚀 Live App:** [https://kg-reconciliation-auditor.onrender.com](https://kg-reconciliation-auditor.onrender.com) *(Use the **1-Click Recruiter Guest Pass** for instant access)*
 
 An autonomous entity-resolution, geospatial verification, and Quality Assurance (QA) command center that reconciles geographic spreadsheets against **Wikidata**, **23+ Wikipedia language editions**, and **Google Data Commons**.
 
