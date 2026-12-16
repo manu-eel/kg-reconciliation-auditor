@@ -13,5 +13,5 @@
 | MAX_ROWS (300), WORKERS (6) | per-run row cap, concurrency |
 
 ## Layout
-`app.py` UI only. `kgaudit/`: `http.py` (retry/backoff/circuit breaker/cache), `wikidata.py`, `wikipedia.py`,
+`app.py` UI only. `kgaudit/`: `httpclient.py` (retry/backoff/circuit breaker/cache), `wikidata.py`, `wikipedia.py`,
 `datacommons.py`, `textutil.py` (matching), `audit.py` (one `audit_row` for both tabs), `io_utils.py`, `report.py`, `auth.py`.
