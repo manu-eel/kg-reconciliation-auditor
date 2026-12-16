@@ -39,6 +39,34 @@ ALL_INDIAN_WIKIS = {
     "bnwiki": "https://" + "bn.wikipedia.org" + "/w/api.php",
     "mrwiki": "https://" + "mr.wikipedia.org" + "/w/api.php",
 }
+def load_all_world_wikipedias():
+    endpoints = dict(ALL_INDIAN_WIKIS)
+    try:
+                r = requests.get(
+                        "https://" + "meta.wikimedia.org" + "/w/api.php",
+            params={
+                "action": "sitematrix",
+                "smtype": "language",
+                "smlangprop": "code|site",
+                "smsiteprop": "code|dbname|url",
+                "format": "json"
+            },
+            headers=HEADERS,
+            timeout=15
+        ).json()
+        for val in r.get("sitematrix", {}).values():
+            if isinstance(val, dict):
+                for site in val.get("site", []):
+                    if site.get("code") == "wiki" and "closed" not in site and "private" not in site:
+                        dbname = site.get("dbname", "")
+                        url = site.get("url", "").rstrip("/")
+                        if dbname and url:
+                            endpoints[dbname] = f"{url}/w/api.php"
+    except Exception:
+        pass
+    return endpoints
+
+ALL_WORLD_WIKIPEDIAS = load_all_world_wikipedias()
 
 def safe_col(row: pd.Series, col_name: str) -> str:
     return str(row[col_name]).strip() if col_name in row.index and pd.notna(row[col_name]) else ""
@@ -700,7 +728,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
 
     # TIER 2: Direct article & snippet search across 23 regional & global Wikipedia editions
     if not candidate_qids:
-        for wiki_code, api_url in ALL_WIKIPEDIA_ENDPOINTS.items():
+            for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
             queries = [f"{clean_v} {dist}"]
             if subdist:
                 queries.append(f"{clean_v} {subdist}")
@@ -825,7 +853,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
 
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-    for wiki_code, api_url in ALL_WIKIPEDIA_ENDPOINTS.items():
+       for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             dv = deva_villages[0]
@@ -1309,7 +1337,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
     deva_subs = latin_to_devanagari_variants(subdist)
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-    for wiki_code, api_url in ALL_WIKIPEDIA_ENDPOINTS.items():
+        for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             # Combine top Devanagari village variants with District / Sub-district (e.g. पूर्णा कर्णप्रयाग)
@@ -1447,7 +1475,7 @@ def google_transliterate_to_hindi(text: str) -> list:
     clean = re.sub(r"\s*\([^)]*\)", "", str(text)).strip()
     if not clean:
         return []
-    url = "https://" + "https://google.com" + "/request"
+    url = "https://google.com"
     params = {"text": clean, "itc": "hi-t-i0-und", "num": 5, "cp": 0, "cs": 1, "ie": "utf-8", "oe": "utf-8"}
     try:
         r = requests.get(url, params=params, timeout=8).json()
@@ -1472,7 +1500,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
 
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-    for wiki_code, api_url in ALL_WIKIPEDIA_ENDPOINTS.items():
+        for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             ds = deva_subs[0] if deva_subs else ""
@@ -1710,7 +1738,7 @@ def hunt_across_all_wikipedias(village, subdist, dist, state):
     deva_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
     candidate_qids = {}
 
-    for wiki_code, api_url in ALL_WIKIPEDIA_ENDPOINTS.items():
+       for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in deva_wikis and v_scripts.get("deva"):
             loc_term = (s_scripts.get("deva") or d_scripts.get("deva") or [""])[0]
@@ -1868,16 +1896,7 @@ print("Block B loaded!")
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 
-PRIORITY_WIKIS = {
-    "enwiki": "https://" + "en.wikipedia.org" + "/w/api.php",
-    "hiwiki": "https://" + "hi.wikipedia.org" + "/w/api.php",
-    "newwiki": "https://" + "new.wikipedia.org" + "/w/api.php",
-    "urwiki": "https://" + "ur.wikipedia.org" + "/w/api.php",
-    "newiki": "https://" + "ne.wikipedia.org" + "/w/api.php",
-    "pawiki": "https://" + "pa.wikipedia.org" + "/w/api.php",
-    "bnwiki": "https://" + "bn.wikipedia.org" + "/w/api.php",
-    "mrwiki": "https://" + "mr.wikipedia.org" + "/w/api.php",
-}
+PRIORITY_WIKIS = ALL_WORLD_WIKIPEDIAS
 
 @lru_cache(maxsize=512)
 def cached_transliterate_hindi(text: str) -> tuple:
