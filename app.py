@@ -853,7 +853,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
 
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-       for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
+    for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             dv = deva_villages[0]
@@ -1337,7 +1337,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
     deva_subs = latin_to_devanagari_variants(subdist)
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-        for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
+    for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             # Combine top Devanagari village variants with District / Sub-district (e.g. पूर्णा कर्णप्रयाग)
@@ -1500,7 +1500,7 @@ def hunt_across_all_wikipedias(village: str, subdist: str, dist: str, state: str
 
     devanagari_wikis = {"hiwiki", "newwiki", "newiki", "sawiki", "bhwiki", "maiwiki", "mrwiki"}
 
-        for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
+    for wiki_code, api_url in ALL_WORLD_WIKIPEDIAS.items():
         queries = []
         if wiki_code in devanagari_wikis and deva_villages:
             ds = deva_subs[0] if deva_subs else ""
