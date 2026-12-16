@@ -1475,7 +1475,7 @@ def google_transliterate_to_hindi(text: str) -> list:
     clean = re.sub(r"\s*\([^)]*\)", "", str(text)).strip()
     if not clean:
         return []
-    url = "https://google.com"
+        url = "https://" + ".".join(["inputtools", "google", "com"]) + "/request"
     params = {"text": clean, "itc": "hi-t-i0-und", "num": 5, "cp": 0, "cs": 1, "ie": "utf-8", "oe": "utf-8"}
     try:
         r = requests.get(url, params=params, timeout=8).json()
@@ -1608,7 +1608,7 @@ def transliterate_multi_script(text):
         "beng": "bn-t-i0-und",
     }
     results = {}
-    url = "https://" + "https://google.com" + "/request"
+     url = "https://" + ".".join(["inputtools", "google", "com"]) + "/request"
     for key, itc in scripts.items():
         try:
             r = requests.get(url, params={"text": clean, "itc": itc, "num": 4, "cp": 0, "cs": 1, "ie": "utf-8", "oe": "utf-8"}, timeout=6).json()
@@ -1903,7 +1903,7 @@ def cached_transliterate_hindi(text: str) -> tuple:
     clean = re.sub(r"\s*\([^)]*\)", "", str(text)).strip()
     if not clean:
         return ()
-    url = "https://" + "https://google.com" + "/request"
+        url = "https://" + ".".join(["inputtools", "google", "com"]) + "/request"
     try:
         r = requests.get(url, params={"text": clean, "itc": "hi-t-i0-und", "num": 3, "cp": 0, "cs": 1, "ie": "utf-8", "oe": "utf-8"}, timeout=5).json()
         if r and r[0] == "SUCCESS":
