@@ -42,7 +42,7 @@ ALL_INDIAN_WIKIS = {
 def load_all_world_wikipedias():
     endpoints = dict(ALL_INDIAN_WIKIS)
     try:
-                r = requests.get(
+        r = requests.get(
                         "https://" + "meta.wikimedia.org" + "/w/api.php",
             params={
                 "action": "sitematrix",
